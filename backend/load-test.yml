@@ -1,0 +1,81 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 60
+      arrivalRate: 10
+      name: "Carga normal"
+    - duration: 30
+      arrivalRate: 50
+      name: "Pico de carga"
+    - duration: 20
+      arrivalRate: 5
+      name: "Carga reduzida"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Fluxo completo de pedidos"
+    flow:
+      - post:
+          url: "/api/pedidos"
+          json:
+            localizacao: 
+              x: "{{ randomInt(1, 10) }}"
+              y: "{{ randomInt(1, 10) }}"
+            peso: "{{ randomFloat(0.5, 3.0) }}"
+            prioridade: "{{ $randomString(['baixa', 'media', 'alta']) }}"
+          capture:
+            json: "$.data.pedido.id"
+            as: "pedidoId"
+          expect:
+            - statusCode: 201
+
+      - get:
+          url: "/api/drones/status"
+          expect:
+            - statusCode: 200
+
+      - get:
+          url: "/api/pedidos/fila"
+          expect:
+            - statusCode: 200
+
+      - post:
+          url: "/api/entregas/alocar"
+          expect:
+            - statusCode: 200
+
+  - name: "Consulta de status"
+    weight: 3
+    flow:
+      - get:
+          url: "/api/health"
+          expect:
+            - statusCode: 200
+
+      - get:
+          url: "/api/drones/status"
+          expect:
+            - statusCode: 200
+
+      - get:
+          url: "/api/pedidos"
+          expect:
+            - statusCode: 200
+
+  - name: "Criação massiva de pedidos"
+    weight: 2
+    flow:
+      - loop:
+          - post:
+              url: "/api/pedidos"
+              json:
+                localizacao: 
+                  x: "{{ randomInt(1, 15) }}"
+                  y: "{{ randomInt(1, 15) }}"
+                peso: "{{ randomFloat(0.1, 5.0) }}"
+                prioridade: "{{ $randomString(['baixa', 'media', 'alta']) }}"
+              expect:
+                - statusCode: 201
+        count: 5

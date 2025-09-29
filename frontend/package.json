@@ -1,0 +1,13 @@
+{
+  "name": "drone-delivery-frontend",
+  "version": "1.0.0",
+  "description": "Interface web para sistema de entregas por drones",
+  "type": "module",
+  "scripts": {
+    "dev": "npx live-server public --port=8080",
+    "build": "echo 'Frontend estático - sem build necessário'"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

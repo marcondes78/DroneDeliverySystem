@@ -1,0 +1,14 @@
+{
+  "name": "drone-delivery-system",
+  "version": "1.0.0",
+  "description": "Sistema completo de gerenciamento de entregas por drones",
+  "scripts": {
+    "dev": "cd backend && npm run dev",
+    "start": "cd backend && npm start",
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "setup": "npm run install-all"
+  },
+  "keywords": ["drones", "delivery", "logistics"],
+  "author": "Seu Nome",
+  "license": "MIT"
+}

@@ -1,0 +1,206 @@
+<!-- frontend/public/index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Entrega por Drones</title>
+    <link rel="stylesheet" href="src/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-drone"></i> Sistema de Entrega por Drones</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="nav-btn" data-tab="pedidos">Registrar Pedido</button>
+                <button class="nav-btn" data-tab="rotas">Visualizar Rotas</button>
+                <button class="nav-btn" data-tab="drones">Status dos Drones</button>
+            </nav>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <section id="dashboard" class="tab-content active">
+                <div class="dashboard-grid">
+                    <!-- Cards de Estatísticas -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-pedidos">0</h3>
+                                <p>Total de Pedidos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon delivery">
+                                <i class="fas fa-shipping-fast"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="entregas-concluidas">0</h3>
+                                <p>Entregas Concluídas</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon drone">
+                                <i class="fas fa-drone"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="drones-ativos">0</h3>
+                                <p>Drones Ativos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon time">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="tempo-medio">0m</h3>
+                                <p>Tempo Médio</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa -->
+                    <div class="map-section">
+                        <h3><i class="fas fa-map"></i> Mapa de Entregas</h3>
+                        <div class="map-container">
+                            <canvas id="mapa" width="600" height="400"></canvas>
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <span class="legend-color base"></span>
+                                <span>Base</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color drone"></span>
+                                <span>Drone</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color pedido"></span>
+                                <span>Pedido</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color obstaculo"></span>
+                                <span>Obstáculo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drones em Tempo Real -->
+                    <div class="drones-realtime">
+                        <h3><i class="fas fa-heartbeat"></i> Status dos Drones</h3>
+                        <div id="drones-status" class="drones-list">
+                            <!-- Dinâmico -->
+                        </div>
+                    </div>
+
+                    <!-- Fila de Pedidos -->
+                    <div class="fila-pedidos">
+                        <h3><i class="fas fa-list"></i> Fila de Pedidos</h3>
+                        <div id="fila-pedidos" class="fila-list">
+                            <!-- Dinâmico -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registrar Pedido -->
+            <section id="pedidos" class="tab-content">
+                <div class="pedido-form-container">
+                    <h2><i class="fas fa-plus-circle"></i> Registrar Novo Pedido</h2>
+                    
+                    <form id="pedido-form" class="pedido-form">
+                        <div class="form-group">
+                            <label for="localizacao-x"><i class="fas fa-map-marker-alt"></i> Coordenada X</label>
+                            <input type="number" id="localizacao-x" min="0" max="20" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="localizacao-y"><i class="fas fa-map-marker-alt"></i> Coordenada Y</label>
+                            <input type="number" id="localizacao-y" min="0" max="20" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="peso"><i class="fas fa-weight-hanging"></i> Peso (kg)</label>
+                            <input type="number" id="peso" step="0.1" min="0.1" max="10" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prioridade"><i class="fas fa-exclamation-circle"></i> Prioridade</label>
+                            <select id="prioridade" required>
+                                <option value="baixa">Baixa</option>
+                                <option value="media" selected>Média</option>
+                                <option value="alta">Alta</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Registrar Pedido
+                        </button>
+                    </form>
+
+                    <div id="form-message" class="message"></div>
+                </div>
+
+                <div class="pedidos-recentes">
+                    <h3><i class="fas fa-history"></i> Pedidos Recentes</h3>
+                    <div id="lista-pedidos" class="pedidos-list">
+                        <!-- Dinâmico -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualizar Rotas -->
+            <section id="rotas" class="tab-content">
+                <div class="rotas-header">
+                    <h2><i class="fas fa-route"></i> Visualizar Rotas de Entrega</h2>
+                    <button id="atualizar-rotas" class="btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Atualizar
+                    </button>
+                </div>
+
+                <div class="rotas-container">
+                    <div class="rotas-list" id="lista-rotas">
+                        <!-- Dinâmico -->
+                    </div>
+                    
+                    <div class="rota-detalhes" id="detalhes-rota">
+                        <div class="placeholder">
+                            <i class="fas fa-route"></i>
+                            <p>Selecione uma rota para ver os detalhes</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Status dos Drones -->
+            <section id="drones" class="tab-content">
+                <h2><i class="fas fa-heartbeat"></i> Status Detalhado dos Drones</h2>
+                <div id="drones-detalhados" class="drones-grid">
+                    <!-- Dinâmico -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Sistema de Entrega por Drones &copy; 2024</p>
+            <div class="status-api">
+                <span id="api-status" class="status-offline">
+                    <i class="fas fa-circle"></i> API Offline
+                </span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="src/app.js"></script>
+    <script src="src/dashboard.js"></script>
+    <script src="src/pedidos.js"></script>
+</body>
+</html>
